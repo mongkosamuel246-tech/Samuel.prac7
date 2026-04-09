@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Portfolio</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#000000,#0f2027,#203a43);
+color:white;
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:220px 1fr 320px;
+height:100vh;
+}
+
+.sidebar{
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+padding:20px;
+}
+
+.sidebar img{
+width:90px;
+border-radius:50%;
+display:block;
+margin:auto;
+}
+
+.sidebar h3{
+text-align:center;
+}
+
+.menu a{
+display:block;
+padding:10px;
+margin:5px 0;
+color:white;
+text-decoration:none;
+border-radius:5px;
+}
+
+.menu a:hover{
+background:#00eaff;
+color:black;
+}
+
+.center{
+padding:30px;
+overflow:auto;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-bottom:30px;
+}
+
+.stat{
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:10px;
+text-align:center;
+}
+
+.links{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+border-radius:10px;
+padding:15px;
+text-align:center;
+cursor:pointer;
+}
+
+.card img{
+width:100%;
+height:120px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.right{
+background:rgba(0,0,0,0.6);
+padding:20px;
+overflow:auto;
+}
+
+.member{
+background:#1a1a1a;
+padding:10px;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.member img{
+width:60px;
+border-radius:50%;
+}
+
+.chat{
+margin-top:20px;
+}
+
+.chat-box{
+height:200px;
+overflow:auto;
+background:#111;
+padding:10px;
+border-radius:10px;
+}
+
+.chat input{
+width:70%;
+padding:8px;
+}
+
+.chat button{
+padding:8px;
+background:#00eaff;
+border:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<div class="sidebar">
+
+<img src="https://randomuser.me/api/portraits/men/1.jpg">
+
+<h3>Mongko Samuel</h3>
+
+<div class="menu">
+<a href="#">Dashboard</a>
+<a href="#">Learning</a>
+<a href="#">Portfolio</a>
+</div>
+
+</div>
+
+<div class="center">
+
+<h2>Dashboard</h2>
+
+<div class="stats">
+
+<div class="stat">
+<h3>5</h3>
+<p>Learning Links</p>
+</div>
+
+<div class="stat">
+<h3>3</h3>
+<p>Portfolio Members</p>
+</div>
+
+<div class="stat">
+<h3>24/7</h3>
+<p>AI Support</p>
+</div>
+
+</div>
+
+<h2>Learning Resources</h2>
+
+<div class="links">
+
+<a href="https://chat.openai.com" target="_blank">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1677442136019-21780ecad995">
+<h3>AI Learning</h3>
+</div>
+</a>
+
+<a href="https://www.w3schools.com" target="_blank">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+<h3>Web Development</h3>
+</div>
+</a>
+
+<a href="https://github.com" target="_blank">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1618401471353-b98afee0b2eb">
+<h3>GitHub</h3>
+</div>
+</a>
+
+<a href="https://www.python.org" target="_blank">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1526378722484-cc5c5104a1a7">
+<h3>Python Learning</h3>
+</div>
+</a>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<h2>Sam Portfolio</h2>
+
+<div class="member">
+
+<img src="https://randomuser.me/api/portraits/men/1.jpg">
+
+<h4>Mongko Samuel</h4>
+
+<div class="member">
+<h5>About</h5>
+<p>
+I am a passionate and curious learner with a strong interest in technology and creativity. I enjoy building projects, exploring new tools, and improving my skills every day. I aim to create meaningful digital experiences while continuously growing in the tech world.
+</p>
+</div>
+
+</div>
+
+<div class="chat">
+
+<h3>AI Assistant</h3>
+
+<div class="chat-box" id="chatBox"></div>
+
+<input id="chatInput" placeholder="Ask something...">
+<button onclick="sendChat()">Send</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function sendChat(){
+
+let msg = document.getElementById("chatInput").value
+
+if(msg.trim() === "") return
+
+document.getElementById("chatBox").innerHTML += "<p><b>You:</b> " + msg + "</p>"
+document.getElementById("chatBox").innerHTML += "<p><b>AI:</b> I am a simple dashboard assistant.</p>"
+
+document.getElementById("chatInput").value = ""
+
+}
+
+</script>
+
+</body>
+</html>
